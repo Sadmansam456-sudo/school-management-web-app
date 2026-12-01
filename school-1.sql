@@ -106,7 +106,7 @@ CREATE TABLE `examination` (
 -- Dumping data for table `examination`
 --
 
-INSERT INTO `examination` (`Exam_ID`, `Exam_Name`, `Exam_Date`, `Exam_Date`, `Total_Marks`, `Academic_Term`, `Class_ID`) VALUES
+INSERT INTO `examination` (`Exam_ID`, `Exam_Name`, `Exam_Date`, `Total_Marks`, `Academic_Term`, `Class_ID`) VALUES
 (501, 'First Term Exam', '2026-03-10', 100, 'First Term', 1),
 (502, 'First Term Exam', '2026-03-12', 100, 'First Term', 2),
 (503, 'Mid Term Exam', '2026-06-15', 100, 'Second Term', 3),
