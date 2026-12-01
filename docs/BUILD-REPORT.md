@@ -81,3 +81,10 @@ The role dashboards and sign-in against real records still need a configured
 Neon database. Neon provisioning, environment setup, Vercel project linking,
 and a live deployment still require completion in the user's account. See
 [`VERCEL-SETUP.md`](VERCEL-SETUP.md) for the handover.
+
+## Code graph
+
+Graphify re-indexed the public repository after the Next.js push at commit
+`75643c2`. The promoted graph contains 247 nodes, 418 edges, and 17
+communities. A graph query found the role-specific routes, signed-session
+helpers, and the PostgreSQL schema in the new app.

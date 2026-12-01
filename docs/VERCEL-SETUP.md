@@ -13,7 +13,8 @@
 - The public source repository is
   [Sadmansam456-sudo/school-management-web-app](https://github.com/Sadmansam456-sudo/school-management-web-app).
   Graphify indexes that repository; its graph is separate from the deployed
-  application.
+  application. After the Next.js source push, Graphify reported 247 nodes,
+  418 edges, and 17 communities, including the new app.
 
 ## Migration status
 
