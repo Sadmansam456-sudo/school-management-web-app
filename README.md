@@ -24,9 +24,12 @@ The Next.js app is in [`vercel-app/`](vercel-app/README.md). It has separate
 administrator, teacher, and student screens and a PostgreSQL schema/seed for
 Neon. The schema and seed contain synthetic records only.
 
-The Next.js build is not deployed yet: Neon provisioning, environment
-variables, and Vercel project linking remain to be completed. Follow
-[`docs/VERCEL-SETUP.md`](docs/VERCEL-SETUP.md) for the current status.
+The Next.js showcase is deployed at
+[school-management-web-app-blue.vercel.app](https://school-management-web-app-blue.vercel.app/).
+It uses a free Neon Postgres database with synthetic demo data. The production
+and preview deployments are public; do not enter real school information.
+See [`docs/VERCEL-SETUP.md`](docs/VERCEL-SETUP.md) for demo accounts and a
+step-by-step tour.
 
 Use synthetic records only in demos. The local PHP registration flow treats a
 matching school ID as identity proof; the Vercel version has no public

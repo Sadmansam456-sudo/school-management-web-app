@@ -76,12 +76,16 @@ the role dashboards require `DATABASE_URL`, the schema, and seed records.
 
 ## Vercel
 
-Import the GitHub repository and set its **Root Directory** to `vercel-app`.
-Connect the Neon Marketplace integration, then add `SESSION_SECRET` as a
-private Vercel environment variable. Neon supplies `DATABASE_URL` through its
-integration. Run the schema and seed files against the Neon database before
-testing all three roles.
+The live production showcase is
+[school-management-web-app-blue.vercel.app](https://school-management-web-app-blue.vercel.app/).
+The GitHub repository is connected to Vercel's `main` branch, with this
+directory configured as the project root. Neon supplies `DATABASE_URL`, and a
+private `SESSION_SECRET` is configured in Vercel. The database has been
+initialized with `database/schema.sql` and the synthetic records in
+`database/seed.sql`.
 
-No database has been provisioned and no Vercel project has been linked or
-deployed yet. See the repository's `docs/VERCEL-SETUP.md` for the handover and
-remaining steps.
+This is a public demonstration, not a production school system. The demo
+accounts and records are shared; do not enter real student information or
+modify the live data during a tour. See the repository's
+[`docs/VERCEL-SETUP.md`](../docs/VERCEL-SETUP.md) for role credentials and
+step-by-step showcase guidance.

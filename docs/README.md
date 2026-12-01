@@ -6,8 +6,8 @@ are ready for a demonstration.
 
 - [`BUILD-REPORT.md`](BUILD-REPORT.md) — current build status, database
   migration, demo accounts, and verification results.
-- [`VERCEL-SETUP.md`](VERCEL-SETUP.md) — agent setup, authentication status,
-  deployment constraints, and pending decisions.
+- [`VERCEL-SETUP.md`](VERCEL-SETUP.md) — live Vercel status, demo credentials,
+  deployment details, and a step-by-step showcase tour.
 - [`GRAPHIFY.md`](GRAPHIFY.md) — Graphify MCP connection and SQL source files
   for coding agents.
 - [`01-SCOPE.md`](01-SCOPE.md) — user roles and the screens available to each.

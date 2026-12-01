@@ -64,27 +64,41 @@ Decide whether the next screen should be an Administrator/Registrar workspace,
 a Guardian portal, or Finance tools. The open questions and example tasks are
 listed in [`03-OPEN-QUESTIONS.md`](03-OPEN-QUESTIONS.md).
 
-## Vercel showcase migration
+## Live Vercel showcase
 
-The project now also includes a Next.js app in [`../vercel-app/README.md`](../vercel-app/README.md).
-It carries the three role-based journeys into a Vercel-ready structure and
-converts the expanded schema to PostgreSQL for the selected Neon provider.
-Its seed file contains synthetic records and shared demo accounts only.
+**Status: deployed and working.** Open the public
+[Schoolhouse showcase](https://school-management-web-app-blue.vercel.app/).
+The PHP/XAMPP version above remains available as a separate local build.
 
-The PHP/XAMPP build above remains the locally verified version. The Next.js
-app's lint, TypeScript check, and production build all pass. A local production
-server returned the sign-in page successfully; browser checks confirmed that
-unauthenticated requests to the dashboard and student portal return to sign-in,
-and that the sign-in layout adapts to a phone-sized viewport.
+The Next.js app is connected to the public GitHub repository and deploys from
+`main`. Vercel uses `vercel-app` as the Next.js root; the production deployment
+is **READY**. Its Neon Postgres database is on the Free plan and contains
+synthetic records only: five classes, five students, six teachers, five
+attendance records, and three demo accounts.
 
-The role dashboards and sign-in against real records still need a configured
-Neon database. Neon provisioning, environment setup, Vercel project linking,
-and a live deployment still require completion in the user's account. See
-[`VERCEL-SETUP.md`](VERCEL-SETUP.md) for the handover.
+The sign-in page and all three seeded journeys were checked live:
+
+- The administrator account opened the student directory and showed five
+  students.
+- The teacher account opened attendance entry with its two assigned classes.
+- The student account showed its own profile, attendance, results, and fees.
+- A student session received a 404 when opening the administrator-only
+  student-management page.
+
+The deployed app has a private `SESSION_SECRET`; Neon provides the database
+connection through Vercel's environment. Neither secret is in Git. The
+project's production and preview deployments are publicly accessible, so use
+only the displayed demo accounts and never enter real school information.
+
+The Next.js app passed `npm run lint`, `npm run typecheck`, and `npm run build`
+before deployment. The PostgreSQL schema and repeatable synthetic seed are in
+[`../vercel-app/database/schema.sql`](../vercel-app/database/schema.sql) and
+[`../vercel-app/database/seed.sql`](../vercel-app/database/seed.sql). See
+[`VERCEL-SETUP.md`](VERCEL-SETUP.md) for demo credentials and a step-by-step
+tour.
 
 ## Code graph
 
-Graphify re-indexed the public repository after the Next.js push at commit
-`75643c2`. The promoted graph contains 247 nodes, 418 edges, and 17
-communities. A graph query found the role-specific routes, signed-session
-helpers, and the PostgreSQL schema in the new app.
+Graphify's promoted graph contains 247 nodes, 418 edges, and 17 communities at
+commit `2cae1b5`. A graph query found the role-specific routes, signed-session
+helpers, and PostgreSQL schema in the Next.js app.
