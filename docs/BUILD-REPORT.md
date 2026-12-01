@@ -63,3 +63,21 @@ result entry are not implemented.
 Decide whether the next screen should be an Administrator/Registrar workspace,
 a Guardian portal, or Finance tools. The open questions and example tasks are
 listed in [`03-OPEN-QUESTIONS.md`](03-OPEN-QUESTIONS.md).
+
+## Vercel showcase migration
+
+The project now also includes a Next.js app in [`../vercel-app/README.md`](../vercel-app/README.md).
+It carries the three role-based journeys into a Vercel-ready structure and
+converts the expanded schema to PostgreSQL for the selected Neon provider.
+Its seed file contains synthetic records and shared demo accounts only.
+
+The PHP/XAMPP build above remains the locally verified version. The Next.js
+app's lint, TypeScript check, and production build all pass. A local production
+server returned the sign-in page successfully; browser checks confirmed that
+unauthenticated requests to the dashboard and student portal return to sign-in,
+and that the sign-in layout adapts to a phone-sized viewport.
+
+The role dashboards and sign-in against real records still need a configured
+Neon database. Neon provisioning, environment setup, Vercel project linking,
+and a live deployment still require completion in the user's account. See
+[`VERCEL-SETUP.md`](VERCEL-SETUP.md) for the handover.

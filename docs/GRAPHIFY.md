@@ -35,6 +35,9 @@ own supported MCP connection and authorization.
   complete fresh-install schema.
 - `School_Management_Web_App_Task6/School_Management_Web_App/migrations/001_teacher_attendance.sql`:
   additive upgrade and synthetic showcase records.
+- `vercel-app/database/schema.sql` and `vercel-app/database/seed.sql`:
+  fresh Neon/PostgreSQL schema and synthetic showcase records for the Next.js
+  build.
 - `school-1.sql`: original coursework database dump.
 
 These are source and demo-data files for an agent to inspect. They do not

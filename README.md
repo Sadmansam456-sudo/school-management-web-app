@@ -1,41 +1,43 @@
 # School Management System
 
-A PHP and MariaDB school-management showcase, running locally with XAMPP. The
-app now has separate workspaces for administrators, teachers, and students.
+A school-management showcase with a working PHP/MariaDB version for local
+XAMPP use and a separate Next.js/Neon version prepared for Vercel.
 
-## What works today
+## Existing XAMPP build
 
-- **Administrator:** manage student records through the existing student list.
+- **Administrator:** manage student records.
 - **Teacher:** take class attendance and review class-day attendance history.
 - **Student:** sign in to a read-only view of their own profile, attendance,
   results, and fee records.
-- **Registration:** create a teacher or student login by choosing the account
-  type and entering a matching school ID. The login opens the appropriate
-  workspace.
-- **Database:** the expanded schema includes classes, students, guardians,
-  teachers, subjects, attendance, examinations, results, fee payments,
-  assignments, and an exam log.
+- **Database:** classes, students, guardians, teachers, subjects, attendance,
+  examinations, results, fee payments, assignments, and an exam log.
 
-## Run the local showcase
+The verified local site is [http://localhost/school_app/](http://localhost/school_app/).
+See the [XAMPP guide](docs/02-BUILD-GUIDE.md).
 
-The XAMPP copy is served at [http://localhost/school_app/](http://localhost/school_app/).
-The safe migration for an existing database is
+The additive MariaDB migration for an existing XAMPP database is
 [`001_teacher_attendance.sql`](School_Management_Web_App_Task6/School_Management_Web_App/migrations/001_teacher_attendance.sql).
-See the [build report](docs/BUILD-REPORT.md) for what was installed and tested,
-the [XAMPP guide](docs/02-BUILD-GUIDE.md) for setup details, and the
-[Vercel setup status](docs/VERCEL-SETUP.md) for the planned cloud migration.
-Coding agents can find repository context in [`AGENTS.md`](AGENTS.md) and
-[Graphify notes](docs/GRAPHIFY.md).
 
-Use synthetic records only in demos. Registration currently treats a matching
-school ID as sufficient proof of identity; do not expose this showcase login
-flow to the public internet without adding administrator approval or another
-identity check.
+## Vercel build
+
+The Next.js app is in [`vercel-app/`](vercel-app/README.md). It has separate
+administrator, teacher, and student screens and a PostgreSQL schema/seed for
+Neon. The schema and seed contain synthetic records only.
+
+The Next.js build is not deployed yet: Neon provisioning, environment
+variables, and Vercel project linking remain to be completed. Follow
+[`docs/VERCEL-SETUP.md`](docs/VERCEL-SETUP.md) for the current status.
+
+Use synthetic records only in demos. The local PHP registration flow treats a
+matching school ID as identity proof; the Vercel version has no public
+registration and uses only pre-seeded demo accounts.
 
 ## Project files
 
 - [`School_Management_Web_App_Task6/School_Management_Web_App`](School_Management_Web_App_Task6/School_Management_Web_App/README.md):
-  PHP application, fresh-install schema, and migration.
+  PHP/XAMPP application, MariaDB schema, and migration.
+- [`vercel-app/`](vercel-app/README.md): Next.js application and Neon/Postgres
+  setup.
 - [`school-1.sql`](school-1.sql): original course SQL dump.
-- [`docs/`](docs/README.md): build report, user journeys, setup instructions,
-  and questions for the next project phase.
+- [`docs/`](docs/README.md): build report, user journeys, Vercel status, and
+  future screen questions.
