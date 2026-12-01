@@ -29,8 +29,8 @@ avoid changing or deleting records during a tour.
   value is committed to Git.
 - **Sample data:** five classes, five students, six teachers, five attendance
   records, and three demo users. All records are synthetic.
-- **Graphify:** the connected repository graph reported 247 nodes, 418 edges,
-  and 17 communities at commit `2cae1b5`.
+- **Graphify:** the connected repository graph reports 248 nodes, 419 edges,
+  and 17 communities at commit `64619cb`.
 
 The original PHP/MariaDB application remains available for local XAMPP use.
 Its database and this Neon database are separate; the PostgreSQL files are

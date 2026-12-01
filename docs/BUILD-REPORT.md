@@ -99,6 +99,6 @@ tour.
 
 ## Code graph
 
-Graphify's promoted graph contains 247 nodes, 418 edges, and 17 communities at
-commit `2cae1b5`. A graph query found the role-specific routes, signed-session
+Graphify's promoted graph contains 248 nodes, 419 edges, and 17 communities at
+commit `64619cb`. A graph query found the role-specific routes, signed-session
 helpers, and PostgreSQL schema in the Next.js app.
