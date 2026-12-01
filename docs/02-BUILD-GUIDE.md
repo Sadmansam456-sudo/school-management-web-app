@@ -1,42 +1,62 @@
-# 02 - Build and run guide
+# Run and maintain the XAMPP build
 
-The PHP app is interpreted; there is no compile step or npm build.
+The app runs directly under Apache/PHP; there is no compile or npm build step.
+The project has been tested with XAMPP's PHP 8.2 and MariaDB 10.4.
 
-## Requirements
+## Current local install
 
-- PHP 8.0 or newer
-- Apache (XAMPP is suitable)
-- MySQL or MariaDB
-- PHP PDO MySQL extension enabled
+- App: `C:\xampp\htdocs\school_app`
+- URL: [http://localhost/school_app/](http://localhost/school_app/)
+- Database: `School`
+- The prior 13 student rows and 2 administrator logins were kept.
+- Five new synthetic students and the related sample school records were added.
 
-## Local setup with XAMPP
+Apache and MariaDB need to be running in XAMPP for the app to load.
+
+## Fresh installation
 
 1. Start Apache and MySQL from the XAMPP Control Panel.
 2. Copy the contents of
-   `School_Management_Web_App_Task6/School_Management_Web_App` to
-   `C:\xampp\htdocs\school_app`. Confirm `index.php` is directly in that folder.
-3. Open phpMyAdmin and import
-   `School_Management_Web_App_Task6/School_Management_Web_App/schema.sql`.
-   The script creates the `School` database and a local `school_app` user with
-   the placeholder password `CHANGE_THIS_PASSWORD`.
-4. Confirm the connection constants in the app's `config.php` match the
-   database host, name, username, and password. Do not commit real credentials.
-5. Open `http://localhost/school_app/register.php`, create a demo account, then
-   log in and test student create/edit/delete using synthetic records.
+   `School_Management_Web_App_Task6\School_Management_Web_App` into
+   `C:\xampp\htdocs\school_app`. Keep the `migrations` folder.
+3. Import `schema.sql` into MariaDB using phpMyAdmin or the command line.
+   Change the placeholder database-user password in `schema.sql` and set the
+   same value in `config.php` before using the app.
+4. Import
+   `migrations\001_teacher_attendance.sql` as a database administrator. It
+   inserts synthetic demo classes, teachers, students, attendance, results,
+   and fee records.
+5. Open `/school_app/register.php` and register a Teacher or Student against a
+   school ID that exists in the database.
 
-## Hosted setup
+## Updating an existing install
 
-1. Upload the app files to a separate directory such as `public_html/school_app`.
-2. Create a database and user in the hosting control panel, then import the
-   table definitions from the app's `schema.sql`.
-3. If the host rejects `CREATE DATABASE`, `CREATE USER`, `GRANT`, or
-   `FLUSH PRIVILEGES`, remove those administrative statements from an import
-   copy and manage the database/user through the hosting control panel.
-4. Set the host-provided database connection values in `config.php` without
-   committing production credentials.
-5. Enable HTTPS and test registration, login, and student CRUD with fake data.
+Back up the `School` database first. Do **not** run the original pasted script
+with `CREATE DATABASE School`; it defines a different `Student` table and some
+sample inserts do not match their table columns.
 
-## Verification
+1. Copy the updated application files to `C:\xampp\htdocs\school_app`.
+2. Run `migrations\001_teacher_attendance.sql` against the existing `School`
+   database as a database administrator. It uses `CREATE TABLE IF NOT EXISTS`,
+   conditional column/constraint additions, and `INSERT IGNORE`; it does not
+   drop or replace the existing student and account tables.
+3. Sign out and sign back in so the role in the new session is loaded.
+4. Confirm the original student rows are still present and that the seeded
+   sample rows, classes, and attendance appear.
 
-Run PHP syntax checks with `php -l` for each PHP file. Then manually exercise
-registration, login/logout, and student CRUD against the configured database.
+The migration has been run twice locally to check that it does not duplicate
+the seeded records. Keep a database backup before repeating it on any other
+installation.
+
+## Local checks
+
+Run PHP syntax checks with XAMPP's PHP executable:
+
+```powershell
+Get-ChildItem .\School_Management_Web_App_Task6\School_Management_Web_App -Filter *.php -Recurse |
+  ForEach-Object { & C:\xampp\php\php.exe -l $_.FullName }
+```
+
+For a real deployment, use HTTPS, private database credentials, least-privilege
+database grants, and administrator-approved or otherwise verified registration.
+The demo's ID-based registration is for local synthetic data only.

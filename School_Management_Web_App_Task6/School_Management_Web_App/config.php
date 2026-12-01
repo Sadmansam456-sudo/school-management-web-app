@@ -44,6 +44,31 @@ function require_login(): void {
         header('Location: login.php'); exit;
     }
 }
+function require_role(string ...$roles): void {
+    require_login();
+    if (!in_array($_SESSION['role'] ?? '', $roles, true)) {
+        http_response_code(403);
+        exit('You do not have permission to access this page.');
+    }
+}
+function accessible_classes(): array {
+    $pdo = db();
+    if (($_SESSION['role'] ?? '') === 'admin') {
+        return $pdo->query('SELECT Class_ID, Class_Name, Section, Academic_Year FROM `Class` ORDER BY Class_Name, Section')->fetchAll();
+    }
+    if (($_SESSION['role'] ?? '') !== 'teacher' || empty($_SESSION['teacher_id'])) {
+        return [];
+    }
+    $stmt = $pdo->prepare(
+        'SELECT c.Class_ID, c.Class_Name, c.Section, c.Academic_Year
+         FROM `Class` c
+         JOIN Teacher_Class tc ON tc.Class_ID = c.Class_ID
+         WHERE tc.Teacher_ID = ?
+         ORDER BY c.Class_Name, c.Section'
+    );
+    $stmt->execute([(int)$_SESSION['teacher_id']]);
+    return $stmt->fetchAll();
+}
 function flash(string $message, string $type = 'success'): void {
     $_SESSION['flash'] = ['message' => $message, 'type' => $type];
 }

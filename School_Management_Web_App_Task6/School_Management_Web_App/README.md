@@ -1,39 +1,39 @@
-# School Management Web Application (Task 6)
+# School Management Web App
 
-A PHP + MySQL application implementing the Task 6 requirements:
-- User registration (username, email, password)
-- Secure login and logout
-- Authenticated student management page
-- Student CRUD: Create, Read, Update, Delete
-- Persistent MySQL storage
+This PHP/MariaDB app runs locally with XAMPP and provides separate login
+destinations for administrators, teachers, and students.
 
-## Requirements
-- PHP 8.0+ with PDO MySQL enabled
-- MySQL 5.7+ / MariaDB
-- Apache or another PHP-capable web server
+## Screens
 
-## Setup (XAMPP / cPanel)
-1. Upload/extract this folder into your web root (for example `public_html/school-app/`).
-2. Open phpMyAdmin and import `schema.sql`.
-3. In `config.php`, set `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASS` to the database credentials from your hosting control panel. The default database name is `School`; shared hosting may require a prefixed name such as `account_School`.
-4. If you did not create the database user by importing `schema.sql`, create a MySQL user in cPanel and grant it SELECT, INSERT, UPDATE and DELETE privileges on the School database. Use that account in `config.php`.
-5. Visit `/school-app/register.php` and create your own account.
-6. Log in. You will be redirected to the student management page.
+- **Administrator:** manage student records with search, add, edit, and delete.
+- **Teacher:** take attendance for assigned classes and review attendance
+  history.
+- **Student:** view the signed-in student's own profile, recent attendance,
+  results, and fee records.
 
-## Included student fields
-Student ID, full name, date of birth, gender, address, guardian name, guardian phone, admission date, and status.
+## Database files
 
-## Security included
-- Passwords stored using PHP `password_hash()` and checked using `password_verify()`
-- PDO prepared statements
-- Session ID regeneration after successful login
-- CSRF tokens on all state-changing forms
-- HTML output escaping
-- Authenticated access to student records
-- Least-privilege database account guidance
+- `schema.sql` creates the full database structure for a fresh installation.
+- `migrations/001_teacher_attendance.sql` safely extends the earlier two-table
+  app database and seeds synthetic showcase records. Back up the database
+  before running a migration on any non-demo installation.
 
-## Notes
-- Change the database password in `schema.sql` before creating the application database user, and use the same value in `config.php`.
-- Do not expose `config.php` or database credentials in screenshots or public repositories.
-- Use HTTPS when deployed publicly.
-- The app intentionally does not include teacher, attendance, examination, or fee pages because Task 6 specifically asks for registration, login, and student CRUD.
+The migration expects the original `School.App_User` and `School.Student`
+tables to exist. It does not drop or replace them. The original
+`school-1.sql` course dump is separate from the PHP app database.
+
+## Setup
+
+1. Start Apache and MySQL in XAMPP.
+2. Copy this folder to `C:\xampp\htdocs\school_app`.
+3. For a fresh install, import `schema.sql`. For an existing install, back up
+   `School` and import `migrations/001_teacher_attendance.sql` as a database
+   administrator.
+4. Set the database connection values in `config.php`. Keep real credentials
+   out of Git.
+5. Register as Teacher or Student with an existing matching school ID, then
+   sign in. Existing migrated accounts retain the administrator role.
+
+The demo registration flow is not identity verification. Use synthetic data on
+localhost; before public deployment, require administrator approval or another
+trusted identity check.

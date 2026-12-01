@@ -1,42 +1,52 @@
-# 01 - Project scope
+# Who can use the showcase
 
-## Goal
+The application uses a single sign-in page. A new user chooses Teacher or
+Student during registration and supplies the matching ID already stored in the
+school database. On sign-in, the linked role sends them to the right workspace.
+Existing accounts were retained as administrators during the migration.
 
-Provide a working school database course demo with a PHP/MySQL web app for
-student record management.
+## Administrator
 
-## Current web app
+The current administrator workspace keeps the original student-record
+management screen: search, add, edit, and delete student records. Administrators
+can also review the attendance tools across all seeded classes. The current app
+does not yet have screens for managing teacher accounts, class assignments, or
+user roles; those are configured in the database for the showcase.
 
-- User registration and login/logout
-- Authenticated student records page
-- Student create, read, update, and delete
-- Persistent storage through MySQL/MariaDB and PDO
-- Input validation, prepared statements, output escaping, CSRF tokens, and
-  password hashing
+## Teacher
 
-The web app uses the `App_User` and `Student` tables in its own `schema.sql`.
-The separate `school-1.sql` course dump contains additional tables such as
-classes, attendance, examinations, results, fees, subjects, and teachers. Those
-tables are not currently exposed through web-app screens.
+The teacher workspace is limited to classes linked to the teacher's profile.
 
-## Architecture
+1. **Take attendance:** choose a class and date, mark every active student
+   Present, Absent, Late, or Leave, and save the day's register.
+2. **Attendance history:** filter class-day summaries by class and date range,
+   then open a day's student-by-student record.
 
-```text
-Browser -> PHP pages -> PDO -> MySQL/MariaDB
-           login.php
-           register.php
-           students.php
-```
+Attendance for a student and date is unique; saving the same class-day again
+updates the existing marks instead of creating duplicates.
 
-## Out of scope for the current app
+## Student
 
-- Teacher, attendance, examination, result, and fee management pages
-- Role-based access beyond registered app users
-- Email verification and password reset
-- Production hosting configuration and automated browser tests
+The student workspace is read-only and always loads the profile linked to the
+signed-in account. It displays the student's class, profile details, recent
+attendance, exam results, and fee-payment records. A student cannot supply a
+different student ID in the page URL to view another record.
 
-## Database concepts for a course demo
+## Database and sample records
 
-Use `school-1.sql` and its ER diagram for the broader course schema. Use the
-PHP app to demonstrate account storage, prepared queries, validation, and
-student CRUD against the separate app schema.
+The original PHP app's `App_User` and `Student` data are retained. The
+additive migration adds the wider school-management tables and class/role
+links. It also seeds five synthetic students (`2510006`–`2510010`), five
+classes, example subjects/results/fees, and teacher ID `4567`. These student
+IDs follow the agreed `YY + intake + sequence` format.
+
+The database has a `Teacher_Class` link table in addition to the coursework
+schema. It is used to scope attendance access to the teacher's assigned classes.
+
+## Not included yet
+
+- Guardian and finance logins
+- Exam setup or teacher result-entry screens
+- Class, teacher, subject, and account administration screens
+- Password recovery, email verification, or administrator approval
+- Production hosting and public registration safeguards

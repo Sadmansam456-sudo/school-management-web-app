@@ -1,20 +1,23 @@
-# Project documentation
+# Project guide
 
-This repository contains two related but separate database assets:
+This folder is the practical handover for the School Management System. It
+describes the working local build, how to run it, and which user experiences
+are ready for a demonstration.
 
-- [`school-1.sql`](../school-1.sql) is the original course database dump, including
-  its synthetic sample records. Its relationships are shown in
-  [`database-erd.md`](database-erd.md).
-- [`schema.sql`](../School_Management_Web_App_Task6/School_Management_Web_App/schema.sql)
-  creates the `School` database tables used by the PHP web app (`App_User` and
-  `Student`).
+- [`BUILD-REPORT.md`](BUILD-REPORT.md) — current build status, database
+  migration, demo accounts, and verification results.
+- [`VERCEL-SETUP.md`](VERCEL-SETUP.md) — agent setup, authentication status,
+  deployment constraints, and pending decisions.
+- [`GRAPHIFY.md`](GRAPHIFY.md) — Graphify MCP connection and SQL source files
+  for coding agents.
+- [`01-SCOPE.md`](01-SCOPE.md) — user roles and the screens available to each.
+- [`02-BUILD-GUIDE.md`](02-BUILD-GUIDE.md) — local XAMPP setup and safe database
+  migration steps.
+- [`03-OPEN-QUESTIONS.md`](03-OPEN-QUESTIONS.md) — practical choices to settle
+  before expanding the showcase.
+- [`database-erd.md`](database-erd.md) — ER diagram for the original course
+  database dump.
 
-The web app is PHP 8+ with PDO MySQL and is intended to run locally with XAMPP or
-on compatible PHP/MySQL hosting. It provides registration, login/logout, and
-student CRUD; it does not yet implement the other tables from `school-1.sql`.
-
-## Guides
-
-- [`01-SCOPE.md`](01-SCOPE.md): current app capabilities and boundaries
-- [`02-BUILD-GUIDE.md`](02-BUILD-GUIDE.md): local XAMPP and hosted setup
-- [`03-OPEN-QUESTIONS.md`](03-OPEN-QUESTIONS.md): demo and deployment checklist
+The application source, full fresh-install schema, and existing-database
+migration live in
+[`School_Management_Web_App_Task6/School_Management_Web_App`](../School_Management_Web_App_Task6/School_Management_Web_App/README.md).
