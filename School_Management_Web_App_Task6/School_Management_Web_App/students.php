@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
-require_login();
+require_role('admin');
 $pdo = db();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
@@ -69,7 +69,7 @@ if ($q !== '') {
 }
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Student Management</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="topbar"><a class="brand" href="students.php">SMS<span>.</span></a><div class="user">Signed in as <strong><?=e($_SESSION['username'] ?? '')?></strong> · <a href="logout.php">Log out</a></div></header>
+<body><header class="topbar"><a class="brand" href="students.php">SMS<span>.</span></a><div class="user">Signed in as <strong><?=e($_SESSION['username'] ?? '')?></strong> · <a href="teacher_attendance.php">Attendance</a> · <a href="teacher_attendance_history.php">Attendance history</a> · <a href="logout.php">Log out</a></div></header>
 <main class="container"><div class="heading"><div><p class="eyebrow">SCHOOL MANAGEMENT SYSTEM</p><h1>Student records</h1><p class="muted">Create, view, update and delete student information.</p></div><div class="count"><?=count($students)?> <small>records shown</small></div></div>
 <?php show_flash(); ?>
 <section class="panel"><h2><?=$editStudent ? 'Update student' : 'Add a student'?></h2>
