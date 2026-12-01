@@ -89,6 +89,8 @@ The deployed app has a private `SESSION_SECRET`; Neon provides the database
 connection through Vercel's environment. Neither secret is in Git. The
 project's production and preview deployments are publicly accessible, so use
 only the displayed demo accounts and never enter real school information.
+Administrator student changes and teacher attendance saves are enabled, so
+anyone with those public demo credentials can modify the shared sample data.
 
 The Next.js app passed `npm run lint`, `npm run typecheck`, and `npm run build`
 before deployment. The PostgreSQL schema and repeatable synthetic seed are in

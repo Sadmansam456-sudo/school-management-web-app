@@ -27,7 +27,8 @@ Neon. The schema and seed contain synthetic records only.
 The Next.js showcase is deployed at
 [school-management-web-app-blue.vercel.app](https://school-management-web-app-blue.vercel.app/).
 It uses a free Neon Postgres database with synthetic demo data. The production
-and preview deployments are public; do not enter real school information.
+and preview deployments are public, and the demo administrator and teacher can
+write to the shared sample database; do not enter real school information.
 See [`docs/VERCEL-SETUP.md`](docs/VERCEL-SETUP.md) for demo accounts and a
 step-by-step tour.
 

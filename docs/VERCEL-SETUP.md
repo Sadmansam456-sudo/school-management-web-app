@@ -13,8 +13,9 @@ below; the sign-in page also displays these credentials.
 | Teacher | `demo_teacher` | `TeacherDemo!2026` | Take attendance for assigned classes 6A and 7A and review attendance history. |
 | Student | `demo_student` | `StudentDemo!2026` | View the linked student's profile, attendance, exam results, and fee history. |
 
-Sign out between roles. This is a shared showcase backed by one database, so
-avoid changing or deleting records during a tour.
+Sign out between roles. The administrator's student forms and the teacher's
+attendance form can save changes. Anyone with the displayed demo credentials
+can change the shared database, so browse without saving or deleting records.
 
 ## What is running
 
@@ -57,7 +58,8 @@ are intentionally visible and are not suitable for real accounts. Keep real
 student, guardian, payment, and login data out of this project. If the system
 is ever used by a real school, create a separately protected deployment and
 complete identity verification, privacy, access-control, backup, and
-operational reviews first.
+operational reviews first. The admin and teacher actions are write-enabled;
+treat the synthetic database as shared and disposable.
 
 ## A simple tour
 

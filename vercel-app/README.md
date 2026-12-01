@@ -85,7 +85,8 @@ initialized with `database/schema.sql` and the synthetic records in
 `database/seed.sql`.
 
 This is a public demonstration, not a production school system. The demo
-accounts and records are shared; do not enter real student information or
-modify the live data during a tour. See the repository's
+accounts and records are shared, and the administrator and teacher screens can
+save changes. Do not enter real student information or modify the live data
+during a tour. See the repository's
 [`docs/VERCEL-SETUP.md`](../docs/VERCEL-SETUP.md) for role credentials and
 step-by-step showcase guidance.
